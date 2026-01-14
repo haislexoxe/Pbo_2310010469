@@ -14,6 +14,18 @@ import java.sql.ResultSet;*/
 import java.sql.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.io.File;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.design.JRDesignQuery;
+import net.sf.jasperreports.engine.design.JasperDesign;
+import net.sf.jasperreports.engine.xml.JRXmlLoader;
+import net.sf.jasperreports.view.JRDesignViewer;
+import net.sf.jasperreports.view.JasperViewer;
 
 /*
  * @author Twizz
@@ -196,4 +208,18 @@ public class calonSuami {
             JOptionPane.showMessageDialog(null, e.getMessage());
         }   
     }
+    
+    public void cetaklaporan(String filelaporan, String SQL){
+       try {
+          File laporan = new File(filelaporan);
+          JasperDesign designlaporan = JRXmlLoader.load(laporan);
+          JRDesignQuery querylaporan = new JRDesignQuery();
+          querylaporan.setText(SQL);
+          designlaporan.setQuery(querylaporan);
+          JasperReport objeklaporan = JasperCompileManager.compileReport(designlaporan);
+          JasperPrint obJasperPrint = JasperFillManager.fillReport(objeklaporan, null, this.koneksidb);
+          JasperViewer.viewReport(obJasperPrint, false);
+       } catch (Exception e) {
+       }
+   }
 }

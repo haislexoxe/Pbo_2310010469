@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c16b1eec-b1da-440f-8ce7-6ca89640f087">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[select * from calon_istri;]]>
+	</queryString>
+	<field name="id_calonistri" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nama" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tgl_lahir" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="pekerjaan" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="alamat" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="telp" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="29" splitType="Stretch">
+			<staticText>
+				<reportElement x="3" y="2" width="100" height="20" uuid="99291765-1a0d-4430-b7bf-6c42b43103a5"/>
+				<text><![CDATA[id_calonistri]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="106" y="2" width="63" height="20" uuid="77987354-0a3d-48a6-ba5e-01983f2d33e4"/>
+				<text><![CDATA[nama]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="169" y="2" width="67" height="20" uuid="f273192b-a0e3-42bf-82c3-a4377dbfee14"/>
+				<text><![CDATA[tgl_lahir]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="236" y="2" width="75" height="20" uuid="26a356ad-cade-44b5-afb8-bbbb7f11cbc6"/>
+				<text><![CDATA[pekerjaan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="311" y="2" width="63" height="20" uuid="1a6188fb-475a-4ef8-9654-61971fb4f183"/>
+				<text><![CDATA[alamat]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="379" y="2" width="100" height="20" uuid="bbb45df2-bb80-4d89-8eac-caccb52b6ced"/>
+				<text><![CDATA[telp]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="34" splitType="Stretch">
+			<textField>
+				<reportElement x="3" y="2" width="100" height="20" uuid="c23d2d44-5440-4f20-bc08-4f970d7c3029"/>
+				<textFieldExpression><![CDATA[$F{id_calonistri}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="106" y="3" width="63" height="20" uuid="d8bda62d-e4c5-4a31-8532-967c5c8d3679"/>
+				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="169" y="5" width="67" height="20" uuid="15506b41-4dfe-4ee6-8cf9-60f267012cb9"/>
+				<textFieldExpression><![CDATA[$F{tgl_lahir}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="236" y="6" width="75" height="20" uuid="88d392e4-aae1-4e42-af73-a495602c2629"/>
+				<textFieldExpression><![CDATA[$F{pekerjaan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="311" y="6" width="63" height="20" uuid="f7fdf704-41c7-4890-9299-518ae2d2fb58"/>
+				<textFieldExpression><![CDATA[$F{alamat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="379" y="5" width="100" height="20" uuid="19925ce4-3b98-4334-ad9d-f91c08091859"/>
+				<textFieldExpression><![CDATA[$F{telp}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

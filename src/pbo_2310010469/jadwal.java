@@ -3,9 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package pbo_2310010469;
-/*import java.sql.Connection;
+/*import java.sql.DriverManager;
 import java.sql.Driver;
-import java.sql.DriverManager;
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
@@ -14,6 +14,18 @@ import java.sql.ResultSet;*/
 import java.sql.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.io.File;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.design.JRDesignQuery;
+import net.sf.jasperreports.engine.design.JasperDesign;
+import net.sf.jasperreports.engine.xml.JRXmlLoader;
+import net.sf.jasperreports.view.JRDesignViewer;
+import net.sf.jasperreports.view.JasperViewer;
 
 /*
  * @author Twizz
@@ -142,8 +154,13 @@ public class jadwal {
     
     public void ubahAnggotaSTS(String id, String idSuami, String idIstri, String tgl, String tmp, String idPenghulu) {
         try {
-            String sqlUbah = "update jadwal SET id_calonsuami ='"+idSuami+
-                    "', id_calonistri'" +idIstri+"', tgl_akad'" +tgl+"', tmp_akad'" +tmp+"', id_penghulu'"+idPenghulu+"' WHERE id_jadwal='"+id+"'";
+            String sqlUbah = "update jadwal SET "
+                    + "id_calonsuami ='"+idSuami+ "', "
+                    + "id_calonistri'" +idIstri+"', "
+                    + "tgl_akad'" +tgl+"', "
+                    + "tmp_akad'" +tmp+"', "
+                    + "id_penghulu'"+idPenghulu+"' "
+                    + "WHERE id_jadwal='"+id+"'";
                    
             Statement ubah = koneksidb.createStatement();
             ubah.execute(sqlUbah);
@@ -196,4 +213,19 @@ public class jadwal {
             JOptionPane.showMessageDialog(null, e.getMessage());
         }   
     }
+    
+     public void cetaklaporan(String filelaporan, String SQL){
+       try {
+          File laporan = new File(filelaporan);
+          JasperDesign designlaporan = JRXmlLoader.load(laporan);
+          JRDesignQuery querylaporan = new JRDesignQuery();
+          querylaporan.setText(SQL);
+          designlaporan.setQuery(querylaporan);
+          JasperReport objeklaporan = JasperCompileManager.compileReport(designlaporan);
+          JasperPrint obJasperPrint = JasperFillManager.fillReport(objeklaporan, null, this.koneksidb);
+          JasperViewer.viewReport(obJasperPrint, false);
+       } catch (Exception e) {
+       }
+   }
+    
 }

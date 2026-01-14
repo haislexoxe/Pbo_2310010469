@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5e7b8943-9a94-4bd0-bd72-3b1e74867f7a">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[select * from jadwal;]]>
+	</queryString>
+	<field name="id_jadwal" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_calonsuami" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_calonistri" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tgl_akad" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tmp_akad" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_penghulu" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="3" width="100" height="20" uuid="1a6060e0-da5b-4e57-a4eb-008f16f6d378"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="2" y="2" width="565" height="20" uuid="438ff45d-e99e-4955-a738-d23b0605c5fb"/>
+				<text><![CDATA[id_jadwal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="88" y="2" width="100" height="20" uuid="25de5c10-2c73-49ce-85f5-acb7d90b878d"/>
+				<text><![CDATA[id_calonsuami]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="191" y="2" width="100" height="20" uuid="89cb9dfb-1066-4fbd-a2d5-82d7e252d0f2"/>
+				<text><![CDATA[id_calonistri]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="2" width="100" height="20" uuid="549a0213-6a87-4beb-84a8-3fcf384e1f1f"/>
+				<text><![CDATA[tgl_akad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="396" y="2" width="100" height="20" uuid="d1404f3c-5e16-4c43-95a7-60963bd3eb22"/>
+				<text><![CDATA[tmp_akad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="491" y="2" width="100" height="20" uuid="8dbd2673-9d25-4c17-b340-b64a8a1ed923"/>
+				<text><![CDATA[id_penghulu]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="2" width="76" height="20" uuid="2720fbfa-870d-4ac6-b747-f8ec9d8438e6"/>
+			</rectangle>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<textField>
+				<reportElement x="2" y="19" width="100" height="20" uuid="d509584b-6b3d-4ce6-9b66-966e36cd5049"/>
+				<textFieldExpression><![CDATA[$F{id_jadwal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="88" y="25" width="100" height="20" uuid="b0a26733-32e0-4b2e-9f76-78abb9e2e98e"/>
+				<textFieldExpression><![CDATA[$F{id_calonsuami}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="191" y="26" width="100" height="20" uuid="85161242-4e68-4176-b05d-631d0bdeba70"/>
+				<textFieldExpression><![CDATA[$F{id_calonistri}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="295" y="29" width="100" height="20" uuid="536fcfe2-0631-480b-b51a-108bbd138979"/>
+				<textFieldExpression><![CDATA[$F{tgl_akad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="396" y="30" width="100" height="20" uuid="184a6981-bc4b-4391-b25b-0eac6c96f2bd"/>
+				<textFieldExpression><![CDATA[$F{tmp_akad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="491" y="35" width="100" height="20" uuid="b6793d37-ac21-47aa-a2e6-5112acaf0511"/>
+				<textFieldExpression><![CDATA[$F{id_penghulu}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

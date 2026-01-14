@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package pbo_2310010469;
-import form.framePenghulu;
+import form.frameSuami;
 
 
 /**
@@ -17,7 +17,7 @@ public class Pbo_2310010469 {
      */
     public static void main(String[] args) {
         // TODO code application logic here
-        new framePenghulu().setVisible(true);
+        new frameSuami().setVisible(true);
     }
     
 }
